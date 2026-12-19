@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMART TRACKING ROBOTICS | Dual-Tech Platform - Ahmed Essam</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap');
+
+        :root {
+            --bg-main: #060b14;
+            --bg-elevated: rgba(15, 23, 42, 0.72);
+            --border-subtle: rgba(148, 163, 184, 0.14);
+            --border-glow: rgba(56, 189, 248, 0.45);
+            --accent-cyan: #38bdf8;
+            --accent-indigo: #818cf8;
+            --accent-emerald: #34d399;
+            --accent-amber: #fbbf24;
+            --accent-rose: #fb7185;
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-primary);
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            line-height: 1.75;
+            background-image:
+                radial-gradient(circle at 15% 10%, rgba(56, 189, 248, 0.12), transparent 35%),
+                radial-gradient(circle at 85% 25%, rgba(129, 140, 248, 0.12), transparent 38%),
+                linear-gradient(rgba(148, 163, 184, 0.04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(148, 163, 184, 0.04) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 42px 42px, 42px 42px;
+        }
+
+        h1, h2, h3, h4, h5, .brand-font {
+            font-family: 'Space Grotesk', sans-serif;
+            letter-spacing: -0.02em;
+        }
+
+        .mono { font-family: 'JetBrains Mono', monospace; }
+
+        /* Scroll progress bar */
+        #scroll-progress {
+            position: fixed; top: 0; left: 0; width: 0%; height: 3px;
+            background: linear-gradient(90deg, var(--accent-cyan), var(--accent-indigo));
+            z-index: 1050;
+        }
+
+        /* Navbar */
+        .navbar-glass {
+            background: rgba(6, 11, 20, 0.78);
+            backdrop-filter: blur(18px);
+            border-bottom: 1px solid var(--border-subtle);
+        }
+        .navbar-brand {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            color: var(--text-primary) !important;
+        }
+        .navbar-brand span { color: var(--accent-cyan); }
+        .nav-link {
+            color: var(--text-secondary) !important;
+            font-size: 0.88rem;
+            font-weight: 500;
+            padding: 8px 14px !important;
+            border-radius: 999px;
+            transition: 0.25s;
+        }
+        .nav-link:hover, .nav-link.active {
+            color: var(--text-primary) !important;
+            background: rgba(56, 189, 248, 0.1);
+        }
+
+        /* Sections */
+        section { padding: 84px 0; }
+        .hero-section {
+            min-height: 92vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 120px 0 70px;
+        }
+
+        .pill-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 7px 16px;
+            border-radius: 999px;
+            font-size: 0.76rem;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--accent-cyan);
+            background: rgba(56, 189, 248, 0.1);
+            border: 1px solid rgba(56, 189, 248, 0.28);
+            margin-bottom: 20px;
+        }
+
+        .hero-title {
+            font-size: clamp(2.4rem, 6.2vw, 4.7rem);
+            font-weight: 700;
+            line-height: 1.08;
+            text-align: center;
+            background: linear-gradient(135deg, #ffffff 20%, #bae6fd 65%, #a5b4fc 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            max-width: 900px;
+        }
+
+        /* Modern Cards */
+        .modern-card {
+            background: var(--bg-elevated);
+            backdrop-filter: blur(16px);
+            border: 1px solid var(--border-subtle);
+            border-radius: 24px;
+            padding: 30px;
+            height: 100%;
+            transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+        .modern-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--border-glow);
+            box-shadow: 0 20px 45px -15px rgba(2, 6, 23, 0.8), 0 0 25px rgba(56, 189, 248, 0.08);
+        }
+
+        .profile-img {
+            width: 112px;
+            height: 112px;
+            border-radius: 22px;
+            object-fit: cover;
+            border: 2px solid rgba(56, 189, 248, 0.5);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+            margin-bottom: 18px;
+        }
+
+        /* Buttons */
+        .btn-primary-glow {
+            background: linear-gradient(135deg, #0ea5e9, #6366f1);
+            border: none;
+            color: #fff;
+            font-weight: 600;
+            padding: 12px 26px;
+            border-radius: 999px;
+            box-shadow: 0 10px 25px -8px rgba(14, 165, 233, 0.6);
+            transition: 0.25s;
+        }
+        .btn-primary-glow:hover {
+            transform: translateY(-2px);
+            color: #fff;
+            box-shadow: 0 14px 30px -6px rgba(99, 102, 241, 0.65);
+        }
+        .btn-ghost {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-primary);
+            font-weight: 600;
+            padding: 12px 26px;
+            border-radius: 999px;
+            transition: 0.25s;
+        }
+        .btn-ghost:hover {
+            background: rgba(255, 255, 255, 0.09);
+            border-color: rgba(148, 163, 184, 0.4);
+            color: #fff;
+        }
+
+        /* Tech Tabs */
+        .tech-tabs {
+            background: rgba(15, 23, 42, 0.7);
+            border: 1px solid var(--border-subtle);
+            border-radius: 999px;
+            padding: 6px;
+            display: inline-flex;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .tech-tabs .nav-link {
+            border-radius: 999px;
+            padding: 10px 22px !important;
+            color: var(--text-secondary) !important;
+            font-weight: 600;
+        }
+        .tech-tabs .nav-link.active {
+            background: linear-gradient(135deg, rgba(56, 189, 248, 0.22), rgba(129, 140, 248, 0.22));
+            color: #fff !important;
+            border: 1px solid rgba(56, 189, 248, 0.4);
+        }
+
+        /* Dashboard */
+        .dash-metric {
+            background: rgba(2, 6, 23, 0.6);
+            border: 1px solid var(--border-subtle);
+            border-radius: 18px;
+            padding: 22px;
+            text-align: center;
+        }
+        .rssi-bar {
+            height: 10px;
+            background: rgba(148, 163, 184, 0.14);
+            border-radius: 999px;
+            overflow: hidden;
+        }
+        .rssi-fill {
+            height: 100%;
+            border-radius: 999px;
+            transition: width 0.35s ease;
+        }
+        .pulse-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 8px;
+            box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.7);
+            animation: pulse 1.8s infinite;
+        }
+        .pulse-dot.danger {
+            background: var(--accent-rose) !important;
+            box-shadow: 0 0 0 0 rgba(251, 113, 133, 0.7);
+        }
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.65); }
+            70% { box-shadow: 0 0 0 9px rgba(52, 211, 153, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0); }
+        }
+
+        /* Logic & Flow */
+        .logic-box {
+            background: rgba(2, 6, 23, 0.45);
+            border: 1px solid var(--border-subtle);
+            border-left: 3px solid var(--accent-cyan);
+            border-radius: 14px;
+            padding: 20px;
+            height: 100%;
+        }
+        .flow-step {
+            background: var(--bg-elevated);
+            border: 1px solid var(--border-subtle);
+            border-radius: 20px;
+            padding: 22px 16px;
+            text-align: center;
+            height: 100%;
+            transition: 0.25s;
+        }
+        .flow-step:hover { border-color: var(--accent-cyan); }
+        .flow-arrow {
+            color: var(--accent-cyan);
+            font-size: 1.25rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0.7;
+        }
+
+        /* Code Box */
+        pre.code-box {
+            background: #020617;
+            border: 1px solid var(--border-subtle);
+            border-radius: 16px;
+            padding: 20px;
+            color: #e2e8f0;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.82rem;
+            line-height: 1.65;
+            overflow-x: auto;
+            max-height: 360px;
+        }
+
+        /* Video */
+        .video-container {
+            width: 100%;
+            max-width: 960px;
+            margin: 30px auto 0;
+            border-radius: 24px;
+            overflow: hidden;
+            border: 1px solid var(--border-glow);
+            box-shadow: 0 25px 60px -15px rgba(2, 6, 23, 0.9);
+            background: #000;
+        }
+
+        .table-modern {
+            --bs-table-bg: transparent;
+            --bs-table-color: var(--text-primary);
+            --bs-table-border-color: var(--border-subtle);
+        }
+
+        .app-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 14px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(56, 189, 248, 0.1);
+            border: 1px solid rgba(56, 189, 248, 0.22);
+            font-size: 1.25rem;
+            margin-bottom: 16px;
+        }
+
+        footer {
+            padding: 60px 0;
+            border-top: 1px solid var(--border-subtle);
+            background: rgba(2, 6, 23, 0.8);
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+<div id="scroll-progress"></div>
+
+<!-- Top Navigation -->
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top navbar-glass py-3">
+    <div class="container">
+        <a class="navbar-brand" href="#home"><i class="fas fa-robot me-2 text-info"></i>SMART<span>TRACK</span></a>
+        <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNav">
+            <ul class="navbar-nav ms-auto gap-1">
+                <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="#technologies">Technologies</a></li>
+                <li class="nav-item"><a class="nav-link" href="#dashboard">Dashboard</a></li>
+                <li class="nav-item"><a class="nav-link" href="#how-it-works">Architecture</a></li>
+                <li class="nav-item"><a class="nav-link" href="#applications">Applications</a></li>
+                <li class="nav-item"><a class="nav-link" href="#docs">Docs &amp; Code</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<main class="container">
+
+    <!-- 1. HERO / HOME -->
+    <section id="home" class="hero-section">
+        <div class="pill-badge" data-aos="fade-down">
+            <i class="fas fa-microchip"></i> Dual-Technology Autonomous Platform
+        </div>
+        <h1 class="hero-title mb-4" data-aos="zoom-in">Smart Tracking Robotics</h1>
+        
+
+
+        <div class="row g-4 w-100 justify-content-center mt-2">
+            <div class="col-md-5" data-aos="fade-right">
+                <div class="modern-card text-center">
+                    <img src="Screenshot_2026-04-23-00-48-36-15.jpg" alt="Ahmed Essam" class="profile-img">
+                    <h2 class="fw-bold h5 mb-1">Ahmed Essam Basiony Ebrahim</h2>
+                    <p class="small fw-semibold mb-3" style="color: var(--accent-cyan);">Embedded Systems Engineer &amp; Programmer</p>
+                    <p class="small mb-0" style="color: var(--text-secondary);">College of Engineering — Computers &amp; Automatic Control. Specialized in microcontrollers, wireless protocols, and mechatronic integration.</p>
+                </div>
+            </div>
+            <div class="col-md-5" data-aos="fade-left">
+                <div class="modern-card text-center">
+                    <img src="Screenshot 2026-04-22 150001.png" alt="Dr. Ibrahim Zewail" class="profile-img">
+                    <h2 class="fw-bold h5 mb-1">Dr. Ebrahim Zewail</h2>
+                    <p class="small fw-semibold mb-3" style="color: var(--accent-indigo);">Academic Project Supervisor</p>
+                    <p class="small mb-0" style="color: var(--text-secondary);">Professor providing academic and technical supervision for both the IR and ESP32 autonomous tracking prototypes.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. TWO TRACKING TECHNOLOGIES -->
+    <section id="technologies">
+        <div class="text-center mb-5" data-aos="fade-up">
+            <div class="pill-badge">Core Innovation</div>
+            <h2 class="fw-bold display-6">Two Tracking Technologies. One Platform.</h2>
+            <p style="color: var(--text-secondary);">Switch between Version 1 (Infrared), Version 2 (ESP32 Wireless), and the full comparison.</p>
+        </div>
+
+        <div class="text-center mb-4">
+            <ul class="nav nav-pills tech-tabs" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active" id="v2-tab" data-bs-toggle="pill" data-bs-target="#v2-pane" type="button" role="tab">
+                        <i class="fab fa-bluetooth me-2"></i>V2: ESP32 RSSI
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="v1-tab" data-bs-toggle="pill" data-bs-target="#v1-pane" type="button" role="tab">
+                        <i class="fas fa-satellite-dish me-2"></i>V1: IR Tracking
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="cmp-tab" data-bs-toggle="pill" data-bs-target="#cmp-pane" type="button" role="tab">
+                        <i class="fas fa-scale-balanced me-2"></i>Comparison
+                    </button>
+                </li>
+            </ul>
+        </div>
+
+        <div class="tab-content" data-aos="fade-up">
+            <!-- V2 -->
+            <div class="tab-pane fade show active" id="v2-pane" role="tabpanel">
+                <div class="modern-card">
+                    <div class="row g-4 align-items-center">
+                        <div class="col-lg-6">
+                            <span class="badge rounded-pill mb-3" style="background: rgba(56,189,248,0.15); color: var(--accent-cyan);">Wireless Upgrade • Active Version</span>
+                            <h3 class="fw-bold mb-3">ESP32 Bluetooth RSSI &amp; ESP-NOW</h3>
+                            <p style="color: var(--text-secondary);">Eliminates strict line-of-sight constraints by scanning exclusively for <strong class="mono text-white">AhmedKey</strong> and comparing left/right signal strength in real time.</p>
+                            <ul class="list-unstyled small mt-3" style="color: #cbd5e1;">
+                                <li class="mb-2"><i class="fas fa-check-circle me-2" style="color: var(--accent-emerald);"></i><strong>Target Identification:</strong> Locks strictly onto <span class="mono">AhmedKey</span>.</li>
+                                <li class="mb-2"><i class="fas fa-check-circle me-2" style="color: var(--accent-emerald);"></i><strong>ESP-NOW Link:</strong> Low-latency wireless data exchange between nodes.</li>
+                                <li class="mb-2"><i class="fas fa-check-circle me-2" style="color: var(--accent-emerald);"></i><strong>Direction &amp; Proximity:</strong> Compares left/right RSSI to estimate proximity &amp; heading.</li>
+                                <li class="mb-2"><i class="fas fa-check-circle me-2" style="color: var(--accent-emerald);"></i><strong>Smart Stop &amp; Buzzer:</strong> Auto-halts and alerts on weak or lost signal.</li>
+                            </ul>
+                        </div>
+                        <div class="col-lg-6">
+                            <h6 class="fw-semibold mb-3" style="color: var(--accent-indigo);"><i class="fas fa-sliders me-2"></i>Stability &amp; Control Parameters</h6>
+                            <div class="table-responsive">
+                                <table class="table table-modern table-sm align-middle mb-0">
+                                    <thead>
+                                        <tr style="color: var(--accent-cyan);"><th>Parameter</th><th>Value</th><th>Purpose</th></tr>
+                                    </thead>
+                                    <tbody class="small">
+                                        <tr><td>RSSI Threshold</td><td class="mono fw-semibold" style="color: var(--accent-amber);">-70 dBm</td><td style="color: var(--text-secondary);">Triggers Smart Stop</td></tr>
+                                        <tr><td>EMA Filtering</td><td class="mono fw-semibold" style="color: var(--accent-amber);">0.6</td><td style="color: var(--text-secondary);">Smooths Bluetooth jitter</td></tr>
+                                        <tr><td>Direction Margin</td><td class="mono fw-semibold" style="color: var(--accent-amber);">3 dBm</td><td style="color: var(--text-secondary);">Prevents random steering</td></tr>
+                                        <tr><td>Base Motor Speed</td><td class="mono fw-semibold" style="color: var(--accent-amber);">180 / 255</td><td style="color: var(--text-secondary);">Balanced PWM response</td></tr>
+                                        <tr><td>Target Name</td><td class="mono fw-semibold" style="color: var(--accent-amber);">AhmedKey</td><td style="color: var(--text-secondary);">Authorized device lock</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- V1 -->
+            <div class="tab-pane fade" id="v1-pane" role="tabpanel">
+                <div class="modern-card">
+                    <div class="row g-4 align-items-center">
+                        <div class="col-lg-7">
+                            <span class="badge rounded-pill bg-secondary mb-3">Foundational Prototype</span>
+                            <h3 class="fw-bold mb-3">Version 1 — 38 kHz Infrared Tracking</h3>
+                            <p style="color: var(--text-secondary);">Built around Arduino Uno, a 38 kHz modulated NEC IR transmitter, and four directional IR receivers (TSOP1838) mounted around the chassis for direct line-of-sight tracking.</p>
+                            <div class="row g-3 mt-2">
+                                <div class="col-sm-6"><div class="logic-box"><strong class="text-info d-block mb-1">Arduino MCU</strong><span class="small" style="color: var(--text-secondary);">Encodes &amp; decodes 32-bit IR frames reliably.</span></div></div>
+                                <div class="col-sm-6"><div class="logic-box" style="border-left-color: var(--accent-indigo);"><strong class="d-block mb-1" style="color: var(--accent-indigo);">4× IR Receivers</strong><span class="small" style="color: var(--text-secondary);">Determines heading via active sensor side.</span></div></div>
+                            </div>
+                        </div>
+                        <div class="col-lg-5 text-center">
+                            <i class="fas fa-bullseye fa-5x mb-3" style="color: var(--accent-cyan); opacity: 0.8;"></i>
+                            <p class="small mb-0" style="color: var(--text-secondary);">Ideal for RF-restricted zones, direct line-of-sight tracking, and low-cost robotics.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Comparison -->
+            <div class="tab-pane fade" id="cmp-pane" role="tabpanel">
+                <div class="modern-card table-responsive">
+                    <table class="table table-modern table-hover align-middle mb-0">
+                        <thead>
+                            <tr style="color: var(--accent-cyan);">
+                                <th>Feature</th>
+                                <th>V1: IR Signal Tracking</th>
+                                <th>V2: ESP32 Bluetooth Tracking</th>
+                            </tr>
+                        </thead>
+                        <tbody class="small">
+                            <tr><td>Microcontroller</td><td>Arduino Uno</td><td>Dual ESP32 Nodes</td></tr>
+                            <tr><td>Wireless Protocol</td><td>38 kHz Infrared (NEC)</td><td>Bluetooth RSSI + ESP-NOW</td></tr>
+                            <tr><td>Receivers</td><td>4× TSOP1838 IR Receivers</td><td>Left &amp; Right ESP32 Wireless Nodes</td></tr>
+                            <tr><td>Target Filtering</td><td>32-bit HEX Frame</td><td>Exclusive Name (<span class="mono">AhmedKey</span>)</td></tr>
+                            <tr><td>Line-of-Sight Required</td><td>Yes (Optical path)</td><td>No (Flexible node placement)</td></tr>
+                            <tr><td>Proximity Awareness</td><td>Limited</td><td>Estimated via Filtered RSSI (EMA 0.6)</td></tr>
+                            <tr><td>Safety Stop</td><td>Frame loss stop</td><td>Smart Stop (-70 dBm) + Buzzer Alert</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. TECHNICAL DASHBOARD -->
+    <section id="dashboard">
+        <div class="text-center mb-5" data-aos="fade-up">
+            <div class="pill-badge">Telemetry UI</div>
+            <h2 class="fw-bold display-6">ESP32 Technical Dashboard</h2>
+            <p style="color: var(--text-secondary);">Interactive preview ready to bind with live ESP32 WebSocket or Serial telemetry.</p>
+        </div>
+
+        <div class="modern-card" data-aos="zoom-in">
+            <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-3">
+                <div class="d-flex align-items-center">
+                    <span class="pulse-dot" id="conn-dot" style="background: var(--accent-emerald);"></span>
+                    <span id="conn-status" class="mono fw-semibold">CONNECTED: AhmedKey</span>
+                    <span class="small ms-2" style="color: var(--text-secondary);">| ESP-NOW Active</span>
+                </div>
+                <div class="d-flex flex-wrap gap-2">
+                    <button class="btn btn-sm btn-outline-info rounded-pill px-3" onclick="setSimState('forward')">Forward</button>
+                    <button class="btn btn-sm btn-outline-info rounded-pill px-3" onclick="setSimState('left')">Turn Left</button>
+                    <button class="btn btn-sm btn-outline-info rounded-pill px-3" onclick="setSimState('right')">Turn Right</button>
+                    <button class="btn btn-sm btn-outline-danger rounded-pill px-3" onclick="setSimState('lost')">Signal Loss</button>
+                </div>
+            </div>
+
+            <div class="row g-3">
+                <div class="col-md-3">
+                    <div class="dash-metric">
+                        <div class="small mb-2" style="color: var(--text-secondary);">LEFT ESP32 RSSI</div>
+                        <div class="h3 fw-bold mono mb-3" style="color: var(--accent-cyan);" id="rssi-left">-56 dBm</div>
+                        <div class="rssi-bar"><div class="rssi-fill" id="bar-left" style="width: 72%; background: var(--accent-cyan);"></div></div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="dash-metric">
+                        <div class="small mb-2" style="color: var(--text-secondary);">RIGHT ESP32 RSSI</div>
+                        <div class="h3 fw-bold mono mb-3" style="color: var(--accent-indigo);" id="rssi-right">-57 dBm</div>
+                        <div class="rssi-bar"><div class="rssi-fill" id="bar-right" style="width: 70%; background: var(--accent-indigo);"></div></div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="dash-metric">
+                        <div class="small mb-2" style="color: var(--text-secondary);">DIRECTION</div>
+                        <div class="h4 fw-bold text-white my-2" id="move-dir"><i class="fas fa-arrow-up text-info me-2"></i>FORWARD</div>
+                        <div class="small mono" style="color: var(--text-secondary);" id="motor-pwm">PWM: L=180 | R=180</div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="dash-metric">
+                        <div class="small mb-2" style="color: var(--text-secondary);">SMART STOP</div>
+                        <div class="h4 fw-bold my-2" style="color: var(--accent-emerald);" id="alert-state"><i class="fas fa-shield-check me-2"></i>ACTIVE</div>
+                        <div class="small mono" style="color: var(--text-secondary);" id="buzzer-state">Buzzer: OFF</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. HOW IT WORKS -->
+    <section id="how-it-works">
+        <div class="text-center mb-5" data-aos="fade-up">
+            <div class="pill-badge">System Architecture</div>
+            <h2 class="fw-bold display-6">How It Works &amp; ESP-NOW Flow</h2>
+        </div>
+
+        <div class="row g-3 align-items-stretch mb-4" data-aos="fade-up">
+            <div class="col-lg-2 col-md-4"><div class="flow-step"><i class="fab fa-bluetooth fa-2x mb-2" style="color: var(--accent-cyan);"></i><h6 class="fw-bold">1. BLE Scan</h6><p class="small mb-0" style="color: var(--text-secondary);">Filter for <span class="mono text-white">AhmedKey</span>.</p></div></div>
+            <div class="col-lg-1 d-none d-lg-flex flow-arrow"><i class="fas fa-arrow-right"></i></div>
+            <div class="col-lg-2 col-md-4"><div class="flow-step"><i class="fas fa-wave-square fa-2x mb-2" style="color: var(--accent-indigo);"></i><h6 class="fw-bold">2. EMA Filter</h6><p class="small mb-0" style="color: var(--text-secondary);">Smooth with <span class="mono text-white">0.6</span> factor.</p></div></div>
+            <div class="col-lg-1 d-none d-lg-flex flow-arrow"><i class="fas fa-arrow-right"></i></div>
+            <div class="col-lg-2 col-md-4"><div class="flow-step"><i class="fas fa-wifi fa-2x mb-2" style="color: var(--accent-amber);"></i><h6 class="fw-bold">3. ESP-NOW</h6><p class="small mb-0" style="color: var(--text-secondary);">Sync Left &amp; Right RSSI.</p></div></div>
+            <div class="col-lg-1 d-none d-lg-flex flow-arrow"><i class="fas fa-arrow-right"></i></div>
+            <div class="col-lg-3 col-md-12"><div class="flow-step" style="border-color: rgba(52, 211, 153, 0.45);"><i class="fas fa-cogs fa-2x mb-2" style="color: var(--accent-emerald);"></i><h6 class="fw-bold">4. Decision &amp; Drive</h6><p class="small mb-0" style="color: var(--text-secondary);"><span class="mono text-white">3 dBm</span> margin or Smart Stop (&lt; <span class="mono text-white">-70 dBm</span>).</p></div></div>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-6" data-aos="fade-right">
+                <div class="logic-box">
+                    <h5 class="fw-semibold mb-2" style="color: var(--accent-cyan);"><i class="fas fa-microchip me-2"></i>Electronic &amp; Power Isolation</h5>
+                    <p class="small mb-0" style="color: var(--text-secondary);">Regulated 5V/3.3V logic rails are isolated from the high-current motor power stage (Li-Ion 18650 pack + L298N H-bridge) to prevent back-EMF noise from resetting the MCU.</p>
+                </div>
+            </div>
+            <div class="col-md-6" data-aos="fade-left">
+                <div class="logic-box" style="border-left-color: var(--accent-rose);">
+                    <h5 class="fw-semibold mb-2" style="color: var(--accent-rose);"><i class="fas fa-bell me-2"></i>Smart Stop &amp; Buzzer Safety</h5>
+                    <p class="small mb-0" style="color: var(--text-secondary);">If smoothed RSSI drops below <span class="mono text-white">-70 dBm</span> or <span class="mono text-white">AhmedKey</span> disconnects, motors halt immediately and the buzzer emits an alert tone.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. APPLICATIONS -->
+    <section id="applications">
+        <div class="text-center mb-5" data-aos="fade-up">
+            <div class="pill-badge">Real-World Use Cases</div>
+            <h2 class="fw-bold display-6">Industrial &amp; Commercial Applications</h2>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-4" data-aos="zoom-in">
+                <div class="modern-card"><div class="app-icon text-info"><i class="fas fa-industry"></i></div><h5 class="fw-bold">Factories</h5><p class="small mb-0" style="color: var(--text-secondary);">Hands-free transport of heavy tools and spare parts following maintenance engineers.</p></div>
+            </div>
+            <div class="col-md-4" data-aos="zoom-in" data-aos-delay="80">
+                <div class="modern-card"><div class="app-icon" style="color: var(--accent-indigo);"><i class="fas fa-warehouse"></i></div><h5 class="fw-bold">Warehouses</h5><p class="small mb-0" style="color: var(--text-secondary);">Collaborative follow-me order-picking carts that speed up intralogistics.</p></div>
+            </div>
+            <div class="col-md-4" data-aos="zoom-in" data-aos-delay="160">
+                <div class="modern-card"><div class="app-icon" style="color: var(--accent-emerald);"><i class="fas fa-hospital"></i></div><h5 class="fw-bold">Hospitals</h5><p class="small mb-0" style="color: var(--text-secondary);">Assisting medical staff with sterile supply transport and mobile kits.</p></div>
+            </div>
+            <div class="col-md-6" data-aos="zoom-in" data-aos-delay="80">
+                <div class="modern-card"><div class="app-icon" style="color: var(--accent-amber);"><i class="fas fa-plane-departure"></i></div><h5 class="fw-bold">Airports</h5><p class="small mb-0" style="color: var(--text-secondary);">Smart personal luggage followers and utility carts using authorized beacon IDs.</p></div>
+            </div>
+            <div class="col-md-6" data-aos="zoom-in" data-aos-delay="160">
+                <div class="modern-card"><div class="app-icon text-info"><i class="fas fa-seedling"></i></div><h5 class="fw-bold">Agriculture</h5><p class="small mb-0" style="color: var(--text-secondary);">Autonomous crop-harvest carriers following farmers through rows without fixed tracks.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GALLERY & VIDEO -->
+    <section data-aos="fade-up">
+        <div class="text-center mb-5">
+            <div class="pill-badge">Visual Validation</div>
+            <h2 class="fw-bold display-6">Prototype Gallery &amp; Live Demo</h2>
+        </div>
+        <div class="row g-4 mb-4">
+            <div class="col-md-4"><div class="modern-card p-2 text-center"><img src="WhatsApp Image 2026-12-19 at 11.26.49 AM.jpeg" class="img-fluid rounded-4 mb-2" alt="Full Robot Chassis"><h6 class="fw-semibold mb-1" style="color: var(--accent-cyan);">The final setup after integrating both the ESP32 and the infrared signal component.</h6></div></div>
+            <div class="col-md-4"><div class="modern-card p-2 text-center"><img src="WhatsApp Image 2026-04-22 at 4.11.36 PM.jpeg" class="img-fluid rounded-4 mb-2" alt="Circuitry"><h6 class="fw-semibold mb-1" style="color: var(--accent-cyan);">Internal Control Circuitry</h6></div></div>
+            <div class="col-md-4"><div class="modern-card p-2 text-center"><img src="WhatsApp Image 2025-12-07 at 02.23.28_0c1464c0.jpg" class="img-fluid rounded-4 mb-2" alt="IR Remote"><h6 class="fw-semibold mb-1" style="color: var(--accent-cyan);">IR Transmitter Unit (V1)</h6></div></div>
+        </div>
+        <div class="video-container">
+            <video controls preload="metadata" class="w-100" style="max-height: 520px;">
+                <source src="WhatsApp Video 2026-04-20 at 11.53.08 PM.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+        </div>
+    </section>
+
+    <!-- 6. DOCUMENTATION & GITHUB -->
+    <section id="docs">
+        <div class="text-center mb-5" data-aos="fade-up">
+            <div class="pill-badge">Documentation</div>
+            <h2 class="fw-bold display-6">Components, Source Code </h2>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-lg-5" data-aos="fade-right">
+                <div class="modern-card">
+                    <h5 class="fw-bold mb-3" style="color: var(--accent-cyan);"><i class="fas fa-list-check me-2"></i>Core Bill of Materials</h5>
+                    <ul class="small mb-4" style="color: #cbd5e1;">
+                        <li class="mb-2">2× ESP32 DevKit (Left &amp; Right BLE/ESP-NOW Nodes)</li>
+                        <li class="mb-2">1× Arduino Uno + 4× TSOP1838 IR Receivers (V1)</li>
+                        <li class="mb-2">1× L298N Dual H-Bridge Motor Driver</li>
+                        <li class="mb-2">2× Geared DC Motors (1:48 Ratio) + Chassis</li>
+                        <li class="mb-2">1× Active Buzzer (Smart Stop Alert)</li>
+                        <li class="mb-2">Li-Ion 18650 Battery Pack + 5V Regulator</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="col-lg-7" data-aos="fade-left">
+                <div class="modern-card">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h6 class="fw-semibold mb-0" style="color: var(--accent-indigo);"><i class="fas fa-code me-2"></i>ESP32 RSSI Logic (EMA + Smart Stop)</h6>
+                        <button class="btn btn-sm btn-outline-info rounded-pill px-3" onclick="copyCode()" id="copy-btn"><i class="fas fa-copy me-1"></i>Copy</button>
+                    </div>
+<pre class="code-box mb-0" id="code-snippet"><code>// Key ESP32 Tracking Configuration
+const char* TARGET_NAME    = "AhmedKey";
+const float RSSI_THRESHOLD = -70.0; // Smart Stop limit (dBm)
+const float EMA_ALPHA      = 0.6;   // Smoothing factor
+const float DIR_MARGIN     = 3.0;   // Steering hysteresis (dBm)
+const int   BASE_SPEED     = 180;   // Motor PWM speed
+
+float filterEMA(float prev, float current) {
+  return (EMA_ALPHA * current) + ((1.0 - EMA_ALPHA) * prev);
+}
+
+void updateMotion(float leftRSSI, float rightRSSI, bool connected) {
+  if (!connected || (leftRSSI < RSSI_THRESHOLD && rightRSSI < RSSI_THRESHOLD)) {
+    stopMotors();
+    digitalWrite(BUZZER_PIN, HIGH); // Smart Stop alert
+    return;
+  }
+  digitalWrite(BUZZER_PIN, LOW);
+  float diff = leftRSSI - rightRSSI;
+  if (abs(diff) <= DIR_MARGIN)      moveForward(BASE_SPEED);
+  else if (diff > DIR_MARGIN)       turnLeft(BASE_SPEED);
+  else                              turnRight(BASE_SPEED);
+}</code></pre>
+                </div>
+            </div>
+        </div>
+    </section>
+<section class="py-5" data-aos="flip-up">
+    <div class="container">
+        <div class="profile-card" style="border: 2px solid #ffd700; background: linear-gradient(145deg, rgba(255, 215, 0, 0.1), rgba(0, 0, 0, 0.5));">
+            <div class="row align-items-center">
+                <div class="col-md-2 text-center">
+                    <i class="fas fa-trophy fa-4x" style="color: #ffd700; filter: drop-shadow(0 0 15px #ffd700);"></i>
+                </div>
+                <div class="col-md-10 text-start">
+                    <span class="section-tag" style="color: #ffd700;">Award Winning Project</span>
+                    <h2 class="fw-bold text-white">3rd Place | Geniuses Forum Competition 2027</h2>
+                    
+                    <p class="fs-5 mb-2">
+                        Achieved the <strong class="text-warning">3rd Place Rank</strong> at the <span class="text-info">Mansoura</span> 
+                        held  <strong class="text-white">At the delta level</strong>, competing against top engineering minds.
+                    </p>
+ء
+                    <div class="d-inline-block p-2 px-4 rounded-pill" style="background: rgba(0, 242, 255, 0.2); border: 1px solid var(--primary-neon);">
+                        <i class="fas fa-medal text-info me-2"></i>
+                        <span class="small fw-bold">OFFICIALLY QUALIFIED FOR THE NATIONAL FINALS (EGYPT)</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+</main>
+
+<footer>
+    <div class="container">
+        <p class="mb-2 fw-bold brand-font" style="letter-spacing: 2px;">ENGINEERED BY AHMED ESSAM BASIONY EBRAHIM</p>
+        <p class="small mb-1" style="color: var(--text-secondary);">College of Engineering — Computers &amp; Automatic Control | Dual-Tech Portfolio 2026</p>
+        <p class="small mb-0" style="color: var(--accent-cyan);">Academic Supervision: Dr. Ibrahim Zewail</p>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+    AOS.init({ duration: 750, once: true });
+
+    const progress = document.getElementById('scroll-progress');
+    window.addEventListener('scroll', () => {
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        progress.style.width = (max > 0 ? (window.scrollY / max) * 100 : 0) + '%';
+    }, { passive: true });
+
+    function rssiToPercent(rssi) {
+        return Math.max(5, Math.min(100, Math.round(((rssi + 100) / 60) * 100)));
+    }
+    function setSimState(state) {
+        const states = {
+            forward: { l: -56, r: -57, conn: true, dir: 'FORWARD', icon: 'fa-arrow-up', pwm: 'L=180 | R=180', alert: 'ACTIVE', buzzer: 'OFF', danger: false },
+            left:    { l: -51, r: -61, conn: true, dir: 'TURN LEFT', icon: 'fa-arrow-left', pwm: 'L=90 | R=180', alert: 'ACTIVE', buzzer: 'OFF', danger: false },
+            right:   { l: -62, r: -50, conn: true, dir: 'TURN RIGHT', icon: 'fa-arrow-right', pwm: 'L=180 | R=90', alert: 'ACTIVE', buzzer: 'OFF', danger: false },
+            lost:    { l: -82, r: -84, conn: false, dir: 'SMART STOP', icon: 'fa-stop', pwm: 'L=0 | R=0', alert: 'HALTED', buzzer: 'ON (ALERT)', danger: true }
+        };
+        const s = states[state];
+        document.getElementById('rssi-left').textContent = s.l + ' dBm';
+        document.getElementById('rssi-right').textContent = s.r + ' dBm';
+        document.getElementById('bar-left').style.width = rssiToPercent(s.l) + '%';
+        document.getElementById('bar-right').style.width = rssiToPercent(s.r) + '%';
+        document.getElementById('move-dir').innerHTML = `<i class="fas ${s.icon} ${s.danger ? 'text-danger' : 'text-info'} me-2"></i>${s.dir}`;
+        document.getElementById('motor-pwm').textContent = 'PWM: ' + s.pwm;
+        document.getElementById('conn-status').textContent = s.conn ? 'CONNECTED: AhmedKey' : 'SIGNAL LOST: AhmedKey';
+        const dot = document.getElementById('conn-dot');
+        dot.className = 'pulse-dot' + (s.danger ? ' danger' : '');
+        dot.style.background = s.danger ? 'var(--accent-rose)' : 'var(--accent-emerald)';
+        const alertEl = document.getElementById('alert-state');
+        alertEl.style.color = s.danger ? 'var(--accent-rose)' : 'var(--accent-emerald)';
+        alertEl.innerHTML = `<i class="fas ${s.danger ? 'fa-triangle-exclamation' : 'fa-shield-check'} me-2"></i>${s.alert}`;
+        document.getElementById('buzzer-state').textContent = 'Buzzer: ' + s.buzzer;
+    }
+
+    function copyCode() {
+        const text = document.getElementById('code-snippet').innerText;
+        navigator.clipboard.writeText(text).then(() => {
+            const btn = document.getElementById('copy-btn');
+            btn.innerHTML = '<i class="fas fa-check me-1"></i>Copied';
+            setTimeout(() => { btn.innerHTML = '<i class="fas fa-copy me-1"></i>Copy'; }, 1600);
+        });
+    }
+</script>
+</body>
+</html>
